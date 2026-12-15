@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marigold flower glyph (port of the website "pub-marigold" symbol in landing/index.blade.php, viewBox -50 -50 100 100;
+     also the tiny rosette in the sant-portrait "1876 – 1956" badge).
+     Website uses currentColor (gold-300 on dark chips). Petals and core are a single colour (#FFD23F) so it can be
+     tinted with ColorFilter.tint / Icon(tint=...); the faint cream centre is drawn separately and will also be tinted. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <group android:translateX="50" android:translateY="50">
+        <group android:rotation="0"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="30"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="60"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="90"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="120"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="150"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="180"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="210"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="240"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="270"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="300"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <group android:rotation="330"><path android:fillAlpha="0.85" android:fillColor="#FFFFD23F" android:pathData="M-9,-30a9,19 0 1,0 18,0a9,19 0 1,0 -18,0z" /></group>
+        <path android:fillAlpha="0.95" android:fillColor="#FFFFD23F" android:pathData="M-16,0a16,16 0 1,0 32,0a16,16 0 1,0 -32,0z" />
+        <path android:fillAlpha="0.55" android:fillColor="#FFFFF9EF" android:pathData="M-7,0a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" />
+    </group>
+</vector>

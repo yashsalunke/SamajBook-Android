@@ -1,23 +1,9 @@
 package com.ysdigi.samajbook
 
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddCircle
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -29,7 +15,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
@@ -37,8 +22,6 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.ysdigi.samajbook.ui.theme.Cream
-import com.ysdigi.samajbook.ui.theme.Kumkum700
 import com.ysdigi.samajbook.ui.theme.SamajBookTheme
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -59,20 +42,9 @@ sealed interface AppRoute : NavKey
 @Serializable data object MyBiodataRoute : AppRoute
 @Serializable data class BiodataDetailRoute(val id: Int) : AppRoute
 @Serializable data class InfoRoute(val kind: String) : AppRoute
-
-private data class TopDestination(
-    val route: AppRoute,
-    val label: String,
-    val icon: ImageVector,
-)
-
-private val topDestinations = listOf(
-    TopDestination(HomeRoute, "होम", Icons.Default.Home),
-    TopDestination(SearchRoute, "रिश्ता खोजें", Icons.Default.Search),
-    TopDestination(CreatePostRoute, "पोस्ट", Icons.Default.AddCircle),
-    TopDestination(NotificationsRoute, "सूचनाएँ", Icons.Default.Notifications),
-    TopDestination(ProfileRoute, "प्रोफ़ाइल", Icons.Default.Person),
-)
+@Serializable data object AccountStatusRoute : AppRoute
+@Serializable data class EditProfileRoute(val focusPassword: Boolean = false) : AppRoute
+@Serializable data object NotificationSettingsRoute : AppRoute
 
 @Composable
 fun SamajBookApp(deepLinkPath: String?) {
@@ -115,8 +87,24 @@ fun SamajBookApp(deepLinkPath: String?) {
     val current = (backStack.lastOrNull() as? AppRoute) ?: LandingRoute
 
     fun navigate(route: AppRoute) {
-        val destination = if (route.isMemberRoute() && liveSession == null) LoginRoute else route
+        val session = liveSession
+        val destination = when {
+            route.isMemberRoute() && session == null -> LoginRoute
+            // Website StatusController sends approved members and staff home.
+            route == AccountStatusRoute && session != null &&
+                (session.user.status == "active" || session.user.isStaff) -> HomeRoute
+            // notification-preferences is behind EnsureMobileMember (active only); pending members get a 403.
+            route == NotificationSettingsRoute && session != null &&
+                session.user.status != "active" && !session.user.isStaff -> AccountStatusRoute
+            else -> route
+        }
         if (backStack.lastOrNull() != destination) backStack.add(destination)
+    }
+
+    fun currentLanguage(): AppLanguage = liveLanguage ?: AppLanguage.fromCode(activeUser.language)
+
+    fun goBackOrHome() {
+        if (backStack.size > 1) backStack.removeLastOrNull() else navigate(HomeRoute)
     }
 
     fun login(phone: String, password: String) {
@@ -131,7 +119,7 @@ fun SamajBookApp(deepLinkPath: String?) {
                     backStack.clear()
                     backStack.add(HomeRoute)
                 }
-                .onFailure { loginError = it.message ?: "Unable to connect to SamajBook." }
+                .onFailure { loginError = it.message ?: CONNECT_ERROR }
             loginLoading = false
         }
     }
@@ -148,7 +136,7 @@ fun SamajBookApp(deepLinkPath: String?) {
                     backStack.clear()
                     backStack.add(HomeRoute)
                 }
-                .onFailure { registerError = it.message ?: "Unable to create the account." }
+                .onFailure { registerError = it.message ?: "अकाउंट नहीं बन सका। फिर से कोशिश करें।" }
             registerLoading = false
         }
     }
@@ -160,6 +148,20 @@ fun SamajBookApp(deepLinkPath: String?) {
         backStack.clear()
         backStack.add(LandingRoute)
         if (wasLive) coroutineScope.launch { runCatching { apiRepository.logout() } }
+    }
+
+    /** After DELETE me the server token is already gone; just drop the session like logout. */
+    fun accountDeleted() {
+        liveSession = null
+        liveLanguage = null
+        apiRepository.clearSession()
+        backStack.clear()
+        backStack.add(LandingRoute)
+    }
+
+    fun profileSaved(user: DemoUser) {
+        liveSession = liveSession?.copy(user = user)
+        goBackOrHome()
     }
 
     fun toggleLike(id: Int) {
@@ -265,7 +267,7 @@ fun SamajBookApp(deepLinkPath: String?) {
                     liveSession = snapshot
                     feedError = snapshot.feedError
                 }
-                .onFailure { feedError = it.message ?: "Unable to connect to SamajBook." }
+                .onFailure { feedError = it.message ?: CONNECT_ERROR }
             feedRefreshing = false
         }
     }
@@ -319,14 +321,18 @@ fun SamajBookApp(deepLinkPath: String?) {
         val fromBiodataId = liveSession?.myProfiles?.firstOrNull()?.id
         if (liveSession == null) return
         if (fromBiodataId == null) {
-            Toast.makeText(context, "Create and approve your biodata before sending an interest.", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                context,
+                translateText("पसंद भेजने के लिए पहले अपना बायोडाटा बनाइए और उसके मंज़ूर होने का इंतज़ार कीजिए।", currentLanguage()),
+                Toast.LENGTH_LONG,
+            ).show()
             return
         }
         coroutineScope.launch {
             runCatching { apiRepository.sendInterest(fromBiodataId, toBiodataId) }
                 .onSuccess { interest ->
                     liveSession = liveSession?.copy(interests = listOf(interest) + liveSession?.interests.orEmpty())
-                    Toast.makeText(context, "Interest sent.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, translateText("पसंद भेज दी गई ✓", currentLanguage()), Toast.LENGTH_SHORT).show()
                 }
                 .onFailure { Toast.makeText(context, it.message, Toast.LENGTH_LONG).show() }
         }
@@ -384,6 +390,7 @@ fun SamajBookApp(deepLinkPath: String?) {
                         onLogin = { navigate(LoginRoute) },
                         onRegister = { navigate(RegisterRoute) },
                         onOpenPage = { navigate(InfoRoute(it)) },
+                        onLanguageChange = ::selectLanguage,
                     )
                 }
                 entry<LoginRoute> {
@@ -393,6 +400,7 @@ fun SamajBookApp(deepLinkPath: String?) {
                         onLogin = ::login,
                         isLoading = loginLoading,
                         errorMessage = loginError,
+                        onOpenPage = { navigate(InfoRoute(it)) },
                     )
                 }
                 entry<RegisterRoute> {
@@ -402,6 +410,7 @@ fun SamajBookApp(deepLinkPath: String?) {
                         onRegister = ::register,
                         isLoading = registerLoading,
                         errorMessage = registerError,
+                        onOpenPage = { navigate(InfoRoute(it)) },
                     )
                 }
                 entry<HomeRoute> {
@@ -418,6 +427,9 @@ fun SamajBookApp(deepLinkPath: String?) {
                         refreshing = feedRefreshing,
                         loadError = if (liveSession != null) feedError else null,
                         onRefresh = ::refreshFeed,
+                        hasBiodata = activeMyProfiles.isNotEmpty(),
+                        onCreateBiodata = { navigate(MyBiodataRoute) },
+                        onAccountStatus = { navigate(AccountStatusRoute) },
                     )
                 }
                 entry<SearchRoute> {
@@ -426,16 +438,24 @@ fun SamajBookApp(deepLinkPath: String?) {
                         shortlistedIds = shortlistedIds,
                         onToggleShortlist = ::toggleShortlist,
                         onProfile = ::openProfile,
+                        onShortlistPage = { navigate(ShortlistRoute) },
+                        onInterestsPage = { navigate(InterestsRoute) },
                     )
                 }
                 entry<CreatePostRoute> {
-                    CreatePostScreen(onPublished = ::publishPost)
+                    CreatePostScreen(
+                        onPublished = ::publishPost,
+                        memberName = activeUser.name,
+                        memberCity = activeUser.city.ifBlank { activeUser.district },
+                        onCancel = { backStack.removeLastOrNull() },
+                    )
                 }
                 entry<NotificationsRoute> {
                     NotificationsScreen(
                         allNotices = activeNotices,
                         onNoticeRead = ::markNoticeRead,
                         onMarkAllRead = ::markAllNoticesRead,
+                        onHome = { navigate(HomeRoute) },
                     )
                 }
                 entry<ProfileRoute> {
@@ -449,6 +469,33 @@ fun SamajBookApp(deepLinkPath: String?) {
                         onEvents = { navigate(EventsRoute) },
                         onPage = { navigate(InfoRoute(it)) },
                         onLogout = ::logout,
+                        myProfiles = activeMyProfiles,
+                        onNotifications = { navigate(NotificationsRoute) },
+                        onEditProfile = liveSession?.let { { navigate(EditProfileRoute()) } },
+                        onChangePassword = liveSession?.let { { navigate(EditProfileRoute(focusPassword = true)) } },
+                        onNotificationSettings = liveSession?.let { { navigate(NotificationSettingsRoute) } },
+                        onAccountStatus = { navigate(AccountStatusRoute) },
+                        onDeleteAccount = if (liveSession != null) apiRepository::deleteAccount else null,
+                        onAccountDeleted = ::accountDeleted,
+                    )
+                }
+                entry<AccountStatusRoute> {
+                    AccountStatusScreen(user = activeUser, onBack = ::goBackOrHome, onLogout = ::logout)
+                }
+                entry<EditProfileRoute> { key ->
+                    EditProfileScreen(
+                        user = activeUser,
+                        focusPassword = key.focusPassword,
+                        onSave = apiRepository::updateProfile,
+                        onSaved = ::profileSaved,
+                        onBack = ::goBackOrHome,
+                    )
+                }
+                entry<NotificationSettingsRoute> {
+                    NotificationSettingsScreen(
+                        onLoad = apiRepository::notificationPreferences,
+                        onSave = apiRepository::saveNotificationPreferences,
+                        onBack = ::goBackOrHome,
                     )
                 }
                 entry<InterestsRoute> {
@@ -458,6 +505,7 @@ fun SamajBookApp(deepLinkPath: String?) {
                         onProfile = ::openProfile,
                         onRespond = ::respondToInterest,
                         onWithdraw = ::withdrawInterest,
+                        onSearch = { navigate(SearchRoute) },
                     )
                 }
                 entry<ShortlistRoute> {
@@ -466,6 +514,8 @@ fun SamajBookApp(deepLinkPath: String?) {
                         shortlistedIds = shortlistedIds,
                         onToggle = ::toggleShortlist,
                         onProfile = ::openProfile,
+                        onSearch = { navigate(SearchRoute) },
+                        onInterests = { navigate(InterestsRoute) },
                     )
                 }
                 entry<EventsRoute> {
@@ -499,10 +549,13 @@ fun SamajBookApp(deepLinkPath: String?) {
     }
 
     CompositionLocalProvider(LocalAppLanguage provides selectedLanguage) {
-        if (current.isMemberRoute()) {
+        // The status page uses the website's auth layout, so it stays outside the member shell.
+        if (current.isMemberRoute() && current != AccountStatusRoute) {
             MemberShell(
                 current = current,
                 unreadNotifications = activeNotices.count(AppNotice::unread),
+                pendingRequests = liveSession?.interests?.count { it.direction == "received" && it.status == "sent" } ?: 0,
+                pendingApproval = liveSession?.user?.status == "pending",
                 language = selectedLanguage,
                 onLanguageChange = ::selectLanguage,
                 onNavigate = ::navigate,
@@ -521,77 +574,13 @@ fun SamajBookApp(deepLinkPath: String?) {
     }
 }
 
-@Composable
-private fun MemberShell(
-    current: AppRoute,
-    unreadNotifications: Int,
-    language: AppLanguage,
-    onLanguageChange: (AppLanguage) -> Unit,
-    onNavigate: (AppRoute) -> Unit,
-    content: @Composable () -> Unit,
-) {
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            topDestinations.forEach { destination ->
-                item(
-                    selected = current.belongsTo(destination.route),
-                    onClick = { onNavigate(destination.route) },
-                    icon = {
-                        if (destination.route == NotificationsRoute && unreadNotifications > 0) {
-                            BadgedBox(
-                                badge = {
-                                    Badge {
-                                        Text(if (unreadNotifications > 99) "99+" else unreadNotifications.toString())
-                                    }
-                                },
-                            ) {
-                                Icon(destination.icon, contentDescription = destination.label)
-                            }
-                        } else {
-                            Icon(destination.icon, contentDescription = destination.label)
-                        }
-                    },
-                )
-            }
-        },
-    ) {
-        Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            containerColor = Cream,
-            topBar = {
-                TopAppBar(
-                    title = { SamajBookLogo() },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Cream,
-                        titleContentColor = Kumkum700,
-                    ),
-
-                    actions = {
-                        LanguageSelector(
-                            selected = language,
-                            onSelected = onLanguageChange,
-                        )
-                    },
-                )
-            },
-        ) { padding ->
-            Box(Modifier.fillMaxSize().padding(padding).background(Cream)) {
-                content()
-            }
-        }
-    }
-}
+/** Hindi fallback for network failures without a server message; translated where it is rendered. */
+internal const val CONNECT_ERROR = "समाजBook से जुड़ नहीं सके। इंटरनेट जाँचकर फिर कोशिश करें।"
 
 private fun AppRoute.isMemberRoute(): Boolean = this !is LandingRoute &&
     this !is LoginRoute &&
     this !is RegisterRoute &&
     this !is InfoRoute
-
-private fun AppRoute.belongsTo(top: AppRoute): Boolean = when (top) {
-    HomeRoute -> this == HomeRoute || this == InterestsRoute || this == ShortlistRoute || this == EventsRoute || this == MyBiodataRoute
-    SearchRoute -> this == SearchRoute || this is BiodataDetailRoute
-    else -> this == top
-}
 
 private fun String?.toRoute(): AppRoute = when {
     this == null -> LandingRoute
@@ -604,7 +593,10 @@ private fun String?.toRoute(): AppRoute = when {
     startsWith("/interests") -> InterestsRoute
     startsWith("/shortlist") -> ShortlistRoute
     startsWith("/events") -> EventsRoute
+    startsWith("/account/status") -> AccountStatusRoute
+    startsWith("/profile/edit") -> EditProfileRoute()
     startsWith("/profile") -> ProfileRoute
+    startsWith("/notifications/settings") -> NotificationSettingsRoute
     startsWith("/notifications") -> NotificationsRoute
     startsWith("/privacy") -> InfoRoute("privacy")
     startsWith("/terms") -> InfoRoute("terms")

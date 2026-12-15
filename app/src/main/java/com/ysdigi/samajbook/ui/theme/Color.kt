@@ -33,3 +33,50 @@ val Neel800 = Color(0xFF122C46)
 val Neel950 = Color(0xFF07131F)
 val Tulsi = Color(0xFF2F7D57)
 val RoseBrand = Color(0xFFC8273A)
+
+// Additional website tokens (resources/css/app.css)
+val Ink300 = Color(0xFFCFB19C)      // input placeholder
+val Ink500 = Color(0xFF86624E)      // logo tagline
+val Ink950 = Color(0xFF1B110D)      // body text, btn-gold text
+val Kumkum100 = Color(0xFFFFDEDC)   // input focus ring
+val Kumkum300 = Color(0xFFFF8F88)
+val Kumkum900 = Color(0xFF4D121A)   // hr-hero middle stop
+val Tulsi600 = Color(0xFF25664A)    // badge-ok text
+val HeaderPaper = Color(0xFFFFFDF7) // .mb-header / .mb-navbar background
+val ShadowBrown = Color(0xFF5A2819) // shadow-soft colour rgb(90 40 25)
+
+// Tailwind defaults used by badges, alerts and errors
+val Emerald50 = Color(0xFFECFDF5)
+val Emerald200 = Color(0xFFA7F3D0)
+val Emerald300 = Color(0xFF6EE7B7)
+val Emerald900 = Color(0xFF064E3B)
+val Rose50 = Color(0xFFFFF1F2)
+val Rose200 = Color(0xFFFECDD3)
+val Rose300 = Color(0xFFFDA4AF)
+val Rose600 = Color(0xFFE11D48)
+val Rose700 = Color(0xFFBE123C)
+val Rose900 = Color(0xFF881337)
+val Amber500 = Color(0xFFF59E0B)    // gradient-hero glow rgb(245 158 11)
+
+// Member screens tokens (website Tailwind colours, moved from SamajBookMemberScreens.kt)
+val SbEmerald100 = Color(0xFFD1FAE5)
+val SbEmerald400 = Color(0xFF34D399)
+val SbEmerald500 = Color(0xFF10B981)
+val SbEmerald600 = Color(0xFF059669)
+val SbEmerald700 = Color(0xFF047857)
+val SbEmerald800 = Color(0xFF065F46)
+val SbAmber200 = Color(0xFFFDE68A)
+val SbAmber400 = Color(0xFFFBBF24)
+val SbRose100 = Color(0xFFFFE4E6)
+val SbRose500 = Color(0xFFF43F5E)
+val SbSky50 = Color(0xFFF0F9FF)
+val SbSky100 = Color(0xFFE0F2FE)
+val SbSky600 = Color(0xFF0284C7)
+val SbNeel400 = Color(0xFF4D78A6)
+val SbNeel500 = Color(0xFF2F5D8C)
+val SbNeel700 = Color(0xFF183A5C)
+val SbRingTrack = Color(0xFFF1E4D3)
+val SbPaper = Color(0xFFFBF0E2)
+val SbPaperLine = Color(0xFFE6C9A8)
+val SbPink600 = Color(0xFFE11D63)
+val SbPink50 = Color(0xFFFDE7EF)

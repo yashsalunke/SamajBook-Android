@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stylised Shri Ganesh (port of the SVG fallback in website components/brand/ganesh.blade.php, viewBox 0 0 220 240).
+     NOTE: the website actually shows the raster image images/ganesh-640.webp / ganesh-240.webp
+     (copied to drawable-nodpi/ganesh_640.webp and ganesh_240.webp); prefer those, use this only as a lightweight fallback. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="110dp"
+    android:height="120dp"
+    android:viewportWidth="220"
+    android:viewportHeight="240">
+
+    <!-- halo -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FFFFD23F"
+        android:pathData="M22,104a88,88 0 1,0 176,0a88,88 0 1,0 -176,0z" />
+    <!-- lotus base -->
+    <path
+        android:fillColor="#FFF9B81C"
+        android:pathData="M110,228c-30,0 -62,-6 -84,-20 24,-6 50,-2 66,8 4,-10 12,-16 18,-18 6,2 14,8 18,18 16,-10 42,-14 66,-8 -22,14 -54,20 -84,20z" />
+    <!-- dhoti -->
+    <path
+        android:fillColor="#FFD63A34"
+        android:pathData="M60,214c-10,-34 2,-72 50,-72s60,38 50,72c-14,8 -86,8 -100,0z" />
+    <!-- belly -->
+    <path
+        android:fillColor="#FFEE9E0A"
+        android:pathData="M76,178a34,30 0 1,0 68,0a34,30 0 1,0 -68,0z" />
+    <!-- head -->
+    <path
+        android:fillColor="#FFF5A04E"
+        android:pathData="M64,98a46,44 0 1,0 92,0a46,44 0 1,0 -92,0z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFC75F1C" />
+    <!-- mukut (crown) -->
+    <path
+        android:fillColor="#FFFFD23F"
+        android:pathData="M70,66c2,-20 14,-34 40,-34s38,14 40,34c-14,-8 -26,-10 -40,-10s-26,2 -40,10z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFC47C07" />
+    <!-- trunk -->
+    <path
+        android:pathData="M110,100c-6,20 4,34 -6,46 -8,10 -24,8 -26,-4 -1,-8 8,-12 12,-6"
+        android:strokeWidth="16"
+        android:strokeColor="#FFF5A04E"
+        android:strokeLineCap="round" />
+</vector>

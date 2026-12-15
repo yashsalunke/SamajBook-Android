@@ -48,11 +48,31 @@ data class RegistrationInput(
     val district: String,
     val city: String,
     val gotra: String,
+    val ref1Name: String,
+    val ref1Phone: String,
+    val ref2Name: String,
+    val ref2Phone: String,
+)
+
+/** Website UpdateProfileRequest fields (AccountService::FIELDS) plus the optional password change. */
+data class ProfileUpdateInput(
+    val name: String,
+    val email: String,
+    val gotra: String,
+    val state: String,
+    val district: String,
+    val city: String,
+    val area: String,
+    val currentPassword: String = "",
+    val password: String = "",
+    val passwordConfirmation: String = "",
 )
 
 class SamajBookApiException(
     val statusCode: Int,
     override val message: String,
+    /** Laravel 422 `errors` map: field name to its first message. */
+    val fieldErrors: Map<String, String> = emptyMap(),
 ) : IOException(message)
 
 class SamajBookApiRepository(context: Context) {
@@ -144,6 +164,21 @@ class SamajBookApiRepository(context: Context) {
     }
 
     suspend fun photo(path: String): ByteArray = client.photo(requireToken(), path)
+
+    suspend fun updateProfile(input: ProfileUpdateInput): DemoUser =
+        client.updateProfile(requireToken(), input)
+
+    suspend fun notificationPreferences(): Map<String, Boolean> =
+        client.notificationPreferences(requireToken())
+
+    suspend fun saveNotificationPreferences(preferences: Map<String, Boolean>): Map<String, Boolean> =
+        client.saveNotificationPreferences(requireToken(), preferences)
+
+    /** DELETE me; on success the token is gone server-side, so the local session is cleared too. */
+    suspend fun deleteAccount(password: String) {
+        client.deleteAccount(requireToken(), password)
+        clearSession()
+    }
 
     fun clearSession() {
         sessionToken = null
@@ -260,6 +295,10 @@ private class SamajBookApiClient {
                 .put("district", input.district)
                 .put("city", input.city)
                 .put("gotra", input.gotra.ifBlank { JSONObject.NULL })
+                .put("ref1_name", input.ref1Name)
+                .put("ref1_phone", input.ref1Phone)
+                .put("ref2_name", input.ref2Name)
+                .put("ref2_phone", input.ref2Phone)
                 .put("consent", true)
                 .put("device_name", deviceName),
         )
@@ -388,6 +427,42 @@ private class SamajBookApiClient {
         request("POST", "notifications/read-all", token, JSONObject())
     }
 
+    suspend fun updateProfile(token: String, input: ProfileUpdateInput): DemoUser {
+        val body = JSONObject()
+            .put("name", input.name.trim())
+            .put("email", input.email.trim().ifBlank { JSONObject.NULL })
+            .put("gotra", input.gotra.trim().ifBlank { JSONObject.NULL })
+            .put("state", input.state)
+            .put("district", input.district)
+            .put("city", input.city.trim())
+            .put("area", input.area.trim().ifBlank { JSONObject.NULL })
+        if (input.password.isNotEmpty()) {
+            body.put("current_password", input.currentPassword)
+                .put("password", input.password)
+                .put("password_confirmation", input.passwordConfirmation)
+        }
+        return request("POST", "me", token, body).userObject().toDemoUser()
+    }
+
+    suspend fun notificationPreferences(token: String): Map<String, Boolean> =
+        request("GET", "notification-preferences", token).toPreferences()
+
+    suspend fun saveNotificationPreferences(token: String, preferences: Map<String, Boolean>): Map<String, Boolean> {
+        val values = JSONObject()
+        preferences.forEach { (group, enabled) -> values.put(group, enabled) }
+        return request("PUT", "notification-preferences", token, JSONObject().put("preferences", values))
+            .toPreferences()
+    }
+
+    suspend fun deleteAccount(token: String, password: String) {
+        request("DELETE", "me", token, JSONObject().put("password", password))
+    }
+
+    private fun JSONObject.toPreferences(): Map<String, Boolean> {
+        val payload = optJSONObject("data") ?: JSONObject()
+        return payload.keys().asSequence().associateWith { payload.optBoolean(it, true) }
+    }
+
     suspend fun photo(token: String, path: String): ByteArray = withContext(Dispatchers.IO) {
         val url = if (path.startsWith("http")) URL(path) else URL(API_ORIGIN + path)
         val connection = (url.openConnection() as HttpURLConnection).apply {
@@ -448,6 +523,12 @@ private class SamajBookApiClient {
 
     private fun apiException(connection: HttpURLConnection): SamajBookApiException {
         val response = connection.errorStream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+        val fieldErrors = runCatching {
+            val errors = JSONObject(response).optJSONObject("errors") ?: JSONObject()
+            errors.keys().asSequence()
+                .mapNotNull { key -> errors.optJSONArray(key)?.optString(0)?.takeIf(String::isNotBlank)?.let { key to it } }
+                .toMap()
+        }.getOrDefault(emptyMap())
         val message = runCatching {
             val json = JSONObject(response)
             json.optString("message").ifBlank {
@@ -467,7 +548,7 @@ private class SamajBookApiClient {
                 else -> "Server request failed (${connection.responseCode})."
             }
         }
-        return SamajBookApiException(connection.responseCode, message)
+        return SamajBookApiException(connection.responseCode, message, fieldErrors)
     }
 
     private fun JSONObject.dataObject(): JSONObject = optJSONObject("data") ?: this
@@ -492,6 +573,10 @@ private class SamajBookApiClient {
         city = stringValue("city"),
         language = optString("language", "hi"),
         adminArea = null,
+        email = stringValue("email"),
+        gotra = stringValue("gotra"),
+        state = stringValue("state"),
+        area = stringValue("area"),
     )
 
     private fun JSONObject.toBiodata(): BiodataProfile {

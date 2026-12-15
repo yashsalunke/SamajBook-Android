@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rangoli / mandala (port of website components/brand/rangoli.blade.php, viewBox -30 -30 60 60, 8 petals).
+     Website uses currentColor (default text-gold-500); here petals are gold-500 #EE9E0A.
+     The fading hairlines either side are plain HTML on the website: draw them in Compose. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="60"
+    android:viewportHeight="60">
+
+    <group android:translateX="30" android:translateY="30">
+        <!-- petals -->
+        <group android:rotation="0">
+            <path android:fillAlpha="0.9" android:fillColor="#FFEE9E0A" android:pathData="M-4.4,-17a4.4,9 0 1,0 8.8,0a4.4,9 0 1,0 -8.8,0z" />
+        </group>
+        <group android:rotation="45">
+            <path android:fillAlpha="0.9" android:fillColor="#FFEE9E0A" android:pathData="M-4.4,-17a4.4,9 0 1,0 8.8,0a4.4,9 0 1,0 -8.8,0z" />
+        </group>
+        <group android:rotation="90">
+            <path android:fillAlpha="0.9" android:fillColor="#FFEE9E0A" android:pathData="M-4.4,-17a4.4,9 0 1,0 8.8,0a4.4,9 0 1,0 -8.8,0z" />
+        </group>
+        <group android:rotation="135">
+            <path android:fillAlpha="0.9" android:fillColor="#FFEE9E0A" android:pathData="M-4.4,-17a4.4,9 0 1,0 8.8,0a4.4,9 0 1,0 -8.8,0z" />
+        </group>
+        <group android:rotation="180">
+            <path android:fillAlpha="0.9" android:fillColor="#FFEE9E0A" android:pathData="M-4.4,-17a4.4,9 0 1,0 8.8,0a4.4,9 0 1,0 -8.8,0z" />
+        </group>
+        <group android:rotation="225">
+            <path android:fillAlpha="0.9" android:fillColor="#FFEE9E0A" android:pathData="M-4.4,-17a4.4,9 0 1,0 8.8,0a4.4,9 0 1,0 -8.8,0z" />
+        </group>
+        <group android:rotation="270">
+            <path android:fillAlpha="0.9" android:fillColor="#FFEE9E0A" android:pathData="M-4.4,-17a4.4,9 0 1,0 8.8,0a4.4,9 0 1,0 -8.8,0z" />
+        </group>
+        <group android:rotation="315">
+            <path android:fillAlpha="0.9" android:fillColor="#FFEE9E0A" android:pathData="M-4.4,-17a4.4,9 0 1,0 8.8,0a4.4,9 0 1,0 -8.8,0z" />
+        </group>
+
+        <!-- outer dots between petals -->
+        <group android:rotation="22.5">
+            <path android:fillColor="#FFEE9E0A" android:pathData="M-1.7,-26.5a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0z" />
+        </group>
+        <group android:rotation="67.5">
+            <path android:fillColor="#FFEE9E0A" android:pathData="M-1.7,-26.5a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0z" />
+        </group>
+        <group android:rotation="112.5">
+            <path android:fillColor="#FFEE9E0A" android:pathData="M-1.7,-26.5a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0z" />
+        </group>
+        <group android:rotation="157.5">
+            <path android:fillColor="#FFEE9E0A" android:pathData="M-1.7,-26.5a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0z" />
+        </group>
+        <group android:rotation="202.5">
+            <path android:fillColor="#FFEE9E0A" android:pathData="M-1.7,-26.5a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0z" />
+        </group>
+        <group android:rotation="247.5">
+            <path android:fillColor="#FFEE9E0A" android:pathData="M-1.7,-26.5a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0z" />
+        </group>
+        <group android:rotation="292.5">
+            <path android:fillColor="#FFEE9E0A" android:pathData="M-1.7,-26.5a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0z" />
+        </group>
+        <group android:rotation="337.5">
+            <path android:fillColor="#FFEE9E0A" android:pathData="M-1.7,-26.5a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0z" />
+        </group>
+
+        <!-- centre -->
+        <path android:fillColor="#FFEE9E0A" android:pathData="M-7.5,0a7.5,7.5 0 1,0 15,0a7.5,7.5 0 1,0 -15,0z" />
+        <path android:fillAlpha="0.9" android:fillColor="#FFFFF9EF" android:pathData="M-3.4,0a3.4,3.4 0 1,0 6.8,0a3.4,3.4 0 1,0 -6.8,0z" />
+    </group>
+</vector>

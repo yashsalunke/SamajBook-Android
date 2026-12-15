@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clothesline of "freshly washed" biodata cards (vector rendition of website components/brand/clothesline.blade.php).
+     On the website this is HTML (rope SVG + 4 pegged cards with gradient photo, blurred silhouette, verified tick,
+     name/age and meta text). Here text is replaced by placeholder bars; overlay real localized text in Compose if needed.
+     Designed for dark (kumkum/neel) backgrounds: rope is gold-200. Viewport 400 x 132. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="66dp"
+    android:viewportWidth="400"
+    android:viewportHeight="132">
+
+    <!-- rope -->
+    <path
+        android:pathData="M0,6Q200,30 400,6"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFE680" />
+
+    <!-- card 1: gold-300 -> kumkum-400, verified -->
+    <group android:translateX="8" android:translateY="20">
+        <path android:fillAlpha="0.22" android:fillColor="#FF000000" android:pathData="M8,4h71a8,8 0 0,1 8,8v86a8,8 0 0,1 -8,8h-71a8,8 0 0,1 -8,-8v-86a8,8 0 0,1 8,-8z" />
+        <path android:fillColor="#FFFFF9EF" android:strokeColor="#FFFFE680" android:strokeAlpha="0.7" android:strokeWidth="1" android:pathData="M8,0h71a8,8 0 0,1 8,8v82a8,8 0 0,1 -8,8h-71a8,8 0 0,1 -8,-8v-82a8,8 0 0,1 8,-8z" />
+        <path android:pathData="M0,8a8,8 0 0,1 8,-8h71a8,8 0 0,1 8,8v56h-87z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="87" android:endY="64">
+                    <item android:offset="0" android:color="#FFFFD23F" />
+                    <item android:offset="1" android:color="#FFEE5A52" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <group android:translateX="23.5" android:translateY="12" android:scaleX="0.4" android:scaleY="0.4">
+            <path android:fillAlpha="0.75" android:fillColor="#FFFFFFFF" android:pathData="M30,36a20,20 0 1,0 40,0a20,20 0 1,0 -40,0zM12,96c0,-22 17,-36 38,-36s38,14 38,36z" />
+        </group>
+        <path android:fillColor="#FF2F7D57" android:pathData="M70,54a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" />
+        <group android:translateX="71" android:translateY="48" android:scaleX="0.5" android:scaleY="0.5">
+            <path android:pathData="M5,13l4,4L19,7" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" />
+        </group>
+        <path android:fillAlpha="0.8" android:fillColor="#FF2B1C16" android:pathData="M21.5,72h44a3.5,3.5 0 0,1 0,7h-44a3.5,3.5 0 0,1 0,-7z" />
+        <path android:fillAlpha="0.45" android:fillColor="#FF6B4A3A" android:pathData="M16.5,85h54a2.5,2.5 0 0,1 0,5h-54a2.5,2.5 0 0,1 0,-5z" />
+        <path android:fillColor="#FFFFD23F" android:strokeColor="#FFC47C07" android:strokeAlpha="0.5" android:strokeWidth="0.8" android:pathData="M8,-8h6v16h-6zM73,-8h6v16h-6z" />
+    </group>
+
+    <!-- card 2: neel-300 -> neel-500, verified -->
+    <group android:translateX="107" android:translateY="26">
+        <path android:fillAlpha="0.22" android:fillColor="#FF000000" android:pathData="M8,4h71a8,8 0 0,1 8,8v86a8,8 0 0,1 -8,8h-71a8,8 0 0,1 -8,-8v-86a8,8 0 0,1 8,-8z" />
+        <path android:fillColor="#FFFFF9EF" android:strokeColor="#FFFFE680" android:strokeAlpha="0.7" android:strokeWidth="1" android:pathData="M8,0h71a8,8 0 0,1 8,8v82a8,8 0 0,1 -8,8h-71a8,8 0 0,1 -8,-8v-82a8,8 0 0,1 8,-8z" />
+        <path android:pathData="M0,8a8,8 0 0,1 8,-8h71a8,8 0 0,1 8,8v56h-87z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="87" android:endY="64">
+                    <item android:offset="0" android:color="#FF7FA0C4" />
+                    <item android:offset="1" android:color="#FF2F5D8C" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <group android:translateX="23.5" android:translateY="12" android:scaleX="0.4" android:scaleY="0.4">
+            <path android:fillAlpha="0.75" android:fillColor="#FFFFFFFF" android:pathData="M30,36a20,20 0 1,0 40,0a20,20 0 1,0 -40,0zM12,96c0,-22 17,-36 38,-36s38,14 38,36z" />
+        </group>
+        <path android:fillColor="#FF2F7D57" android:pathData="M70,54a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" />
+        <group android:translateX="71" android:translateY="48" android:scaleX="0.5" android:scaleY="0.5">
+            <path android:pathData="M5,13l4,4L19,7" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" />
+        </group>
+        <path android:fillAlpha="0.8" android:fillColor="#FF2B1C16" android:pathData="M21.5,72h44a3.5,3.5 0 0,1 0,7h-44a3.5,3.5 0 0,1 0,-7z" />
+        <path android:fillAlpha="0.45" android:fillColor="#FF6B4A3A" android:pathData="M16.5,85h54a2.5,2.5 0 0,1 0,5h-54a2.5,2.5 0 0,1 0,-5z" />
+        <path android:fillColor="#FFFFD23F" android:strokeColor="#FFC47C07" android:strokeAlpha="0.5" android:strokeWidth="0.8" android:pathData="M8,-8h6v16h-6zM73,-8h6v16h-6z" />
+    </group>
+
+    <!-- card 3: kumkum-300 -> gold-400, not verified -->
+    <group android:translateX="206" android:translateY="26">
+        <path android:fillAlpha="0.22" android:fillColor="#FF000000" android:pathData="M8,4h71a8,8 0 0,1 8,8v86a8,8 0 0,1 -8,8h-71a8,8 0 0,1 -8,-8v-86a8,8 0 0,1 8,-8z" />
+        <path android:fillColor="#FFFFF9EF" android:strokeColor="#FFFFE680" android:strokeAlpha="0.7" android:strokeWidth="1" android:pathData="M8,0h71a8,8 0 0,1 8,8v82a8,8 0 0,1 -8,8h-71a8,8 0 0,1 -8,-8v-82a8,8 0 0,1 8,-8z" />
+        <path android:pathData="M0,8a8,8 0 0,1 8,-8h71a8,8 0 0,1 8,8v56h-87z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="87" android:endY="64">
+                    <item android:offset="0" android:color="#FFFF8F88" />
+                    <item android:offset="1" android:color="#FFF9B81C" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <group android:translateX="23.5" android:translateY="12" android:scaleX="0.4" android:scaleY="0.4">
+            <path android:fillAlpha="0.75" android:fillColor="#FFFFFFFF" android:pathData="M30,36a20,20 0 1,0 40,0a20,20 0 1,0 -40,0zM12,96c0,-22 17,-36 38,-36s38,14 38,36z" />
+        </group>
+        <path android:fillAlpha="0.8" android:fillColor="#FF2B1C16" android:pathData="M21.5,72h44a3.5,3.5 0 0,1 0,7h-44a3.5,3.5 0 0,1 0,-7z" />
+        <path android:fillAlpha="0.45" android:fillColor="#FF6B4A3A" android:pathData="M16.5,85h54a2.5,2.5 0 0,1 0,5h-54a2.5,2.5 0 0,1 0,-5z" />
+        <path android:fillColor="#FFFFD23F" android:strokeColor="#FFC47C07" android:strokeAlpha="0.5" android:strokeWidth="0.8" android:pathData="M8,-8h6v16h-6zM73,-8h6v16h-6z" />
+    </group>
+
+    <!-- card 4: tulsi-500 -> gold-300, verified -->
+    <group android:translateX="305" android:translateY="20">
+        <path android:fillAlpha="0.22" android:fillColor="#FF000000" android:pathData="M8,4h71a8,8 0 0,1 8,8v86a8,8 0 0,1 -8,8h-71a8,8 0 0,1 -8,-8v-86a8,8 0 0,1 8,-8z" />
+        <path android:fillColor="#FFFFF9EF" android:strokeColor="#FFFFE680" android:strokeAlpha="0.7" android:strokeWidth="1" android:pathData="M8,0h71a8,8 0 0,1 8,8v82a8,8 0 0,1 -8,8h-71a8,8 0 0,1 -8,-8v-82a8,8 0 0,1 8,-8z" />
+        <path android:pathData="M0,8a8,8 0 0,1 8,-8h71a8,8 0 0,1 8,8v56h-87z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="87" android:endY="64">
+                    <item android:offset="0" android:color="#FF2F7D57" />
+                    <item android:offset="1" android:color="#FFFFD23F" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <group android:translateX="23.5" android:translateY="12" android:scaleX="0.4" android:scaleY="0.4">
+            <path android:fillAlpha="0.75" android:fillColor="#FFFFFFFF" android:pathData="M30,36a20,20 0 1,0 40,0a20,20 0 1,0 -40,0zM12,96c0,-22 17,-36 38,-36s38,14 38,36z" />
+        </group>
+        <path android:fillColor="#FF2F7D57" android:pathData="M70,54a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" />
+        <group android:translateX="71" android:translateY="48" android:scaleX="0.5" android:scaleY="0.5">
+            <path android:pathData="M5,13l4,4L19,7" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" />
+        </group>
+        <path android:fillAlpha="0.8" android:fillColor="#FF2B1C16" android:pathData="M21.5,72h44a3.5,3.5 0 0,1 0,7h-44a3.5,3.5 0 0,1 0,-7z" />
+        <path android:fillAlpha="0.45" android:fillColor="#FF6B4A3A" android:pathData="M16.5,85h54a2.5,2.5 0 0,1 0,5h-54a2.5,2.5 0 0,1 0,-5z" />
+        <path android:fillColor="#FFFFD23F" android:strokeColor="#FFC47C07" android:strokeAlpha="0.5" android:strokeWidth="0.8" android:pathData="M8,-8h6v16h-6zM73,-8h6v16h-6z" />
+    </group>
+</vector>

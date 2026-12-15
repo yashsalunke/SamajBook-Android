@@ -3,10 +3,11 @@ package com.ysdigi.samajbook.ui.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
 private val SamajBookColors = lightColorScheme(
     primary = Kumkum600,
-    onPrimary = Cream,
+    onPrimary = Color.White,
     primaryContainer = Kumkum50,
     onPrimaryContainer = Kumkum800,
     secondary = Gold500,
@@ -16,9 +17,10 @@ private val SamajBookColors = lightColorScheme(
     tertiary = Neel600,
     onTertiary = Cream,
     background = Cream,
-    onBackground = Ink900,
+    onBackground = Ink950,
     surface = Cream,
-    onSurface = Ink900,
+    onSurface = Ink950,
+    surfaceContainer = HeaderPaper,
     surfaceVariant = Sandal,
     onSurfaceVariant = Ink700,
     outline = Ink200,

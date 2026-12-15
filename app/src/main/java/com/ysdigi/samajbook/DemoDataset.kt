@@ -19,6 +19,10 @@ data class DemoUser(
     val city: String,
     val language: String,
     val adminArea: String?,
+    val email: String = "",
+    val gotra: String = "",
+    val state: String = "",
+    val area: String = "",
 ) {
     val isStaff: Boolean get() = role in setOf("admin", "subadmin", "superadmin")
     val roleLabel: String

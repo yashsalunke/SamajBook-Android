@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kalash (auspicious pot) with mango leaves and coconut
+     (port of website components/brand/kalash.blade.php, viewBox 0 0 140 180). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="70dp"
+    android:height="90dp"
+    android:viewportWidth="140"
+    android:viewportHeight="180">
+
+    <!-- mango leaves -->
+    <path android:fillColor="#FF2F7D57" android:pathData="M70,62C52,44 36,36 18,40c6,20 24,32 52,22z" />
+    <path android:fillColor="#FF2F7D57" android:pathData="M70,62c18,-18 34,-26 52,-22 -6,20 -24,32 -52,22z" />
+    <path android:fillColor="#FF25664A" android:pathData="M70,60C60,40 56,22 62,6c14,12 20,34 8,54z" />
+    <path android:fillColor="#FF2F7D57" android:pathData="M70,60c10,-20 14,-38 8,-54 -14,12 -20,34 -8,54z" />
+    <path
+        android:pathData="M70,60V10M70,62L22,42M70,62l48,-20"
+        android:strokeWidth="1"
+        android:strokeColor="#FFBFE3CF"
+        android:strokeAlpha="0.5" />
+
+    <!-- coconut -->
+    <path
+        android:fillColor="#FF8A5A2B"
+        android:pathData="M48,62a22,20 0 1,0 44,0a22,20 0 1,0 -44,0z"
+        android:strokeWidth="2"
+        android:strokeColor="#FF5E3A18" />
+    <path
+        android:pathData="M62,50c4,-4 12,-4 16,0M60,72c6,4 14,4 20,0"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FF5E3A18"
+        android:strokeAlpha="0.7" />
+    <path android:fillColor="#FF2B1C16" android:pathData="M62,62a2,2 0 1,0 4,0a2,2 0 1,0 -4,0zM74,62a2,2 0 1,0 4,0a2,2 0 1,0 -4,0zM68,68a2,2 0 1,0 4,0a2,2 0 1,0 -4,0z" />
+    <path android:fillColor="#FFC47C07" android:pathData="M70,42c-4,-6 -2,-12 0,-16 2,4 4,10 0,16z" />
+
+    <!-- pot -->
+    <path
+        android:fillColor="#FFD63A34"
+        android:pathData="M44,82h52c4,0 6,4 4,8l-4,8c18,10 30,28 28,46 -2,14 -14,22 -30,22H46c-16,0 -28,-8 -30,-22 -2,-18 10,-36 28,-46l-4,-8c-2,-4 0,-8 4,-8z" />
+    <path
+        android:fillColor="#FFEE9E0A"
+        android:pathData="M44,82h52c4,0 6,4 4,8l-2,5H42l-2,-5c-2,-4 0,-8 4,-8z" />
+    <path
+        android:pathData="M46,98h48"
+        android:strokeWidth="3"
+        android:strokeColor="#FFFFD23F" />
+
+    <!-- bands -->
+    <path
+        android:pathData="M30,138h80M26,152h88"
+        android:strokeWidth="2.6"
+        android:strokeColor="#FFFFD23F"
+        android:strokeLineCap="round" />
+
+    <!-- flower motif -->
+    <path
+        android:fillColor="#FFFFD23F"
+        android:pathData="M61,122a9,9 0 1,0 18,0a9,9 0 1,0 -18,0zM82.4,122a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM78.007,132.607a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM67.4,137a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM56.793,132.607a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM52.4,122a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM56.793,111.393a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM67.4,107a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0zM78.007,111.393a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0z" />
+    <path
+        android:fillColor="#FF96202A"
+        android:pathData="M65.6,122a4.4,4.4 0 1,0 8.8,0a4.4,4.4 0 1,0 -8.8,0z" />
+
+    <!-- highlight -->
+    <path
+        android:pathData="M34,112c-8,10 -10,22 -6,32"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeAlpha="0.25"
+        android:strokeLineCap="round" />
+</vector>

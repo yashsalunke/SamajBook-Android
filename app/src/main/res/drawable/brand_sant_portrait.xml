@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illustrated silhouette of Sant Gadge Maharaj with his gadga (earthen pot)
+     (port of the SVG fallback in website components/brand/sant-portrait.blade.php, viewBox 0 0 200 250).
+     NOTE: the website shows the real cut-out photo images/sant-gadge-maharaj.webp
+     (copied to drawable-nodpi/sant_gadge_maharaj.webp, 728x1090) inside an arched marigold frame;
+     prefer the photo, use this only as a fallback. Frame/arch/badge are layout (draw in Compose). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="250">
+
+    <!-- ground -->
+    <path
+        android:fillColor="#FFD9C3A0"
+        android:pathData="M0,214c40,-10 120,-10 200,0v36H0z" />
+    <!-- body / robe (neel-500) -->
+    <path
+        android:fillColor="#FF2F5D8C"
+        android:pathData="M62,226c-4,-52 6,-96 38,-100 32,4 42,48 38,100z" />
+    <!-- head -->
+    <path
+        android:fillColor="#FF8A6A52"
+        android:pathData="M81,108a19,19 0 1,0 38,0a19,19 0 1,0 -38,0z" />
+    <!-- cap -->
+    <path
+        android:fillColor="#FFC75F1C"
+        android:pathData="M80,104c2,-16 12,-22 20,-22s18,6 20,22c-10,-6 -30,-6 -40,0z" />
+    <!-- gadga (pot) -->
+    <path
+        android:fillColor="#FFC75F1C"
+        android:pathData="M40,206c-6,-10 -2,-22 8,-26 -2,-3 0,-6 4,-6h8c4,0 6,3 4,6 10,4 14,16 8,26 -2,4 -8,6 -16,6s-14,-2 -16,-6z" />
+</vector>
