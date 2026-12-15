@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SamajBook" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#FFF9EF</item>
+        <item name="android:statusBarColor">#FFF9EF</item>
+        <item name="android:navigationBarColor">#FFF9EF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

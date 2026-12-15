@@ -1,0 +1,44 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Android Studio and local agent state
+/.idea/
+/.kotlin/
+/.codex-context.md
+/.agents/
+/.codex/
+
+# Signing material and local secrets
+/KeyStore/
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+
+# Generated Android artifacts
+/app/debug/
+/app/release/
+*.apk
+*.aab
+
+# Obsolete/removed source placeholders
+/app/src/main/java/com/ysdigi/paritconnect/
+/app/src/main/java/com/ysdigi/samajbook/SamajBookDeveloperScreens.kt
+/app/src/main/java/com/ysdigi/samajbook/SamajBookFeatureCenter.kt
+/app/src/main/java/com/ysdigi/samajbook/SamajBookStaffConsole.kt
+
+# Laravel backend has its own repository
+/samaj-book-/

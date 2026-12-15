@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M54,18A36,36 0,1 0,54 90A36,36 0,1 0,54 18">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="42"
+                android:gradientRadius="48"
+                android:type="radial">
+                <item android:color="#FFD63A34" android:offset="0" />
+                <item android:color="#FF701A24" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group android:pivotX="54" android:pivotY="54">
+        <path android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="30">
+        <path android:fillAlpha="0.78" android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="60">
+        <path android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="90">
+        <path android:fillAlpha="0.78" android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="120">
+        <path android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="150">
+        <path android:fillAlpha="0.78" android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="180">
+        <path android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="210">
+        <path android:fillAlpha="0.78" android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="240">
+        <path android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="270">
+        <path android:fillAlpha="0.78" android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="300">
+        <path android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="330">
+        <path android:fillAlpha="0.78" android:fillColor="#FFFFD23F" android:pathData="M54,24C57.5,24 60,30 60,37C60,44 57.5,49 54,49C50.5,49 48,44 48,37C48,30 50.5,24 54,24Z" />
+    </group>
+    <path android:fillColor="#FFFFF9EF" android:pathData="M54,40A14,14 0,1 0,54 68A14,14 0,1 0,54 40" />
+    <path
+        android:fillColor="#FFB8262B"
+        android:pathData="M54,63.5C54,63.5 46.5,58.9 46.5,53.8C46.5,51.2 48.5,49.3 50.9,49.3C52.2,49.3 53.4,49.9 54,51C54.6,49.9 55.8,49.3 57.1,49.3C59.5,49.3 61.5,51.2 61.5,53.8C61.5,58.9 54,63.5 54,63.5Z" />
+</vector>
