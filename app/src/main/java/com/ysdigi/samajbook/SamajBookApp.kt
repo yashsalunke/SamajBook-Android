@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -293,6 +294,8 @@ fun SamajBookApp(deepLinkPath: String?) {
     fun selectLanguage(language: AppLanguage) {
         if (liveSession != null) {
             liveLanguage = language
+            // Save on the server too, so notifications and emails follow the app language.
+            coroutineScope.launch { runCatching { apiRepository.saveLanguage(language.code) } }
         } else {
             localState = localStore.updateCurrentUser(
                 name = localState.currentUser.name,
@@ -380,6 +383,8 @@ fun SamajBookApp(deepLinkPath: String?) {
     }
 
     val selectedLanguage = liveLanguage ?: AppLanguage.fromCode(activeUser.language)
+    // Every API call sends this as Accept-Language, so server messages match the UI.
+    SideEffect { apiRepository.setLanguage(selectedLanguage.code) }
     val content: @Composable () -> Unit = {
         NavDisplay(
             backStack = backStack,

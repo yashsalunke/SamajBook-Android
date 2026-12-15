@@ -35,7 +35,6 @@ secrets.properties
 *.aab
 
 # Obsolete/removed source placeholders
-/app/src/main/java/com/ysdigi/paritconnect/
 /app/src/main/java/com/ysdigi/samajbook/SamajBookDeveloperScreens.kt
 /app/src/main/java/com/ysdigi/samajbook/SamajBookFeatureCenter.kt
 /app/src/main/java/com/ysdigi/samajbook/SamajBookStaffConsole.kt

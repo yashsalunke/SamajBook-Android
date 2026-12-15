@@ -80,6 +80,17 @@ class SamajBookApiRepository(context: Context) {
     private val client = SamajBookApiClient()
     private var sessionToken: String? = null
 
+    /** Sets the language sent as Accept-Language and used for local error messages. */
+    fun setLanguage(code: String) {
+        client.languageCode = AppLanguage.fromCode(code).code
+    }
+
+    /** PUT me/language so the server sends notifications and emails in this language. */
+    suspend fun saveLanguage(code: String) {
+        setLanguage(code)
+        client.saveLanguage(requireToken(), client.languageCode)
+    }
+
     suspend fun login(phone: String, password: String): LiveSessionSnapshot {
         val login = client.login(phone, password, Build.MODEL.ifBlank { "Android" })
         saveSession(login.token)
@@ -198,7 +209,7 @@ class SamajBookApiRepository(context: Context) {
             if (exception.statusCode == HttpURLConnection.HTTP_UNAUTHORIZED) throw exception
             return emptySnapshot(user, exception.message)
         } catch (exception: IOException) {
-            return emptySnapshot(user, exception.message ?: "Unable to load the live feed.")
+            return emptySnapshot(user, client.localized("लाइव फ़ीड लोड नहीं हो सकी।"))
         }
         if (user.status != "active" && !user.isStaff) {
             return LiveSessionSnapshot(
@@ -257,7 +268,10 @@ class SamajBookApiRepository(context: Context) {
 
     private fun requireToken(): String =
         sessionToken ?: tokenStore.load()?.also { sessionToken = it }
-        ?: throw SamajBookApiException(HttpURLConnection.HTTP_UNAUTHORIZED, "Please log in again.")
+        ?: throw SamajBookApiException(
+            HttpURLConnection.HTTP_UNAUTHORIZED,
+            client.localized("कृपया फिर से लॉगिन करें।"),
+        )
 }
 
 private data class LoginResponse(val token: String, val user: DemoUser)
@@ -273,6 +287,15 @@ private data class BootstrapResponse(
 )
 
 private class SamajBookApiClient {
+    @Volatile
+    var languageCode: String = AppLanguage.Hindi.code
+
+    fun localized(hindi: String): String = translateText(hindi, AppLanguage.fromCode(languageCode))
+
+    suspend fun saveLanguage(token: String, code: String) {
+        request("PUT", "me/language", token, JSONObject().put("language", code))
+    }
+
     suspend fun login(phone: String, password: String, deviceName: String): LoginResponse =
         authRequest(
             "auth/login",
@@ -315,7 +338,7 @@ private class SamajBookApiClient {
         if (!payload.has("posts")) {
             throw SamajBookApiException(
                 HttpURLConnection.HTTP_UNAVAILABLE,
-                "The live feed API update has not been deployed yet.",
+                localized("सर्वर पर लाइव फ़ीड अभी चालू नहीं हुई है।"),
             )
         }
         val profiles = payload.array("profiles").objects().map { it.toBiodata() }
@@ -484,7 +507,7 @@ private class SamajBookApiClient {
         val response = request("POST", path, body = body)
         val payload = response.dataObject()
         val token = payload.optString("token").ifBlank { response.optString("token") }
-        if (token.isBlank()) throw IOException("Invalid login response from SamajBook.")
+        if (token.isBlank()) throw IOException(localized("समाजBook से सही जवाब नहीं मिला।"))
         return LoginResponse(
             token = token,
             user = response.userObject().toDemoUser(),
@@ -503,6 +526,7 @@ private class SamajBookApiClient {
             readTimeout = READ_TIMEOUT_MS
             setRequestProperty("Accept", "application/json")
             setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            setRequestProperty("Accept-Language", languageCode)
             token?.let { setRequestProperty("Authorization", "Bearer $it") }
             if (body != null) {
                 doOutput = true
@@ -539,13 +563,14 @@ private class SamajBookApiClient {
             }
         }.getOrDefault("").ifBlank {
             when (connection.responseCode) {
-                401 -> "Your session has expired. Please log in again."
-                403 -> "This account is awaiting approval or cannot use this feature."
-                404 -> "This item is no longer available."
-                422 -> "Please check the entered information."
-                429 -> "Too many attempts. Please wait and try again."
-                503 -> "This service is temporarily unavailable."
-                else -> "Server request failed (${connection.responseCode})."
+                401 -> localized("आपका सेशन खत्म हो गया है। कृपया फिर से लॉगिन करें।")
+                403 -> localized("यह अकाउंट मंज़ूरी के इंतज़ार में है या यह सुविधा इस्तेमाल नहीं कर सकता।")
+                404 -> localized("यह जानकारी अब उपलब्ध नहीं है।")
+                422 -> localized("कृपया भरी गई जानकारी जाँच लें।")
+                429 -> localized("बहुत ज़्यादा कोशिशें हुईं। थोड़ी देर रुककर फिर कोशिश करें।")
+                503 -> localized("यह सेवा अभी कुछ देर के लिए उपलब्ध नहीं है।")
+                else -> localized("सर्वर से जवाब नहीं मिला (:n)।")
+                    .replace(":n", connection.responseCode.toString())
             }
         }
         return SamajBookApiException(connection.responseCode, message, fieldErrors)
@@ -560,7 +585,7 @@ private class SamajBookApiClient {
         return payload.optJSONObject("user")
             ?: optJSONObject("user")
             ?: payload.takeIf { it.has("id") }
-            ?: throw IOException("Invalid user response from SamajBook.")
+            ?: throw IOException(localized("समाजBook से सही जवाब नहीं मिला।"))
     }
 
     private fun JSONObject.toDemoUser(): DemoUser = DemoUser(

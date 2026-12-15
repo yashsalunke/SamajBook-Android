@@ -1,4 +1,4 @@
-package com.ysdigi.paritconnect
+package com.ysdigi.samajbook
 
 import org.junit.Test
 
