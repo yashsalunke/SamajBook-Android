@@ -24,7 +24,9 @@ android {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                // No packageScope: optimizing only androidx/kotlin/kotlinx made R8 move a
+                // package-private Kotlin stdlib class (CollectionsKt part) away from its parent,
+                // crashing release builds at startup with IllegalAccessError.
             }
         }
     }
